@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard | CivicPulse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Civic<span>Pulse</span></h2>
+            <div>
+
+       <h2 id="welcomeUser">Welcome!</h2>
+                <button onclick="logout()" class="login-btn">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="citizen-dashboard">
+
+        <div class="dashboard-heading">
+            <h1>Citizen Dashboard</h1>
+            <p>Monitor and manage your community complaints.</p>
+        </div>
+
+        <div class="dashboard-cards">
+
+    <div class="dashboard-card">
+        <h3>Total Complaints</h3>
+        <p id="totalComplaints">0</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Pending</h3>
+        <p id="pendingComplaints">0</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>In Progress</h3>
+        <p id="inProgressComplaints">0</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Resolved</h3>
+        <p id="resolvedComplaints">0</p>
+    </div>
+
+</div>
+
+        <div class="dashboard-actions">
+            <div>
+               <div class="complaints-header">
+    <h2>My Complaints</h2>
+
+    <button type="button" id="refreshComplaintsBtn">
+        ↻ Refresh
+    </button>
+</div>
+                <p>View the status of your reported issues.</p>
+            </div>
+
+           <a href="complaint.html" class="primary-btn">
+    + Report an Issue
+</a>
+        </div>
+
+        <div class="complaint-table">
+            <table>
+    <thead>
+        <tr>
+            <th>Complaint ID</th>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Area</th>
+            <th>Severity</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody id="complaintsTableBody">
+        <tr>
+            <td colspan="7">Loading complaints...</td>
+        </tr>
+    </tbody>
+</table>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

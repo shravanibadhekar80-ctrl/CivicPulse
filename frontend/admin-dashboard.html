@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - CivicPulse</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>CivicPulse</h2>
+
+        <div>
+            <span>Admin Panel</span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="admin-container">
+
+        <h1>Admin Dashboard</h1>
+        <p>Monitor and manage community complaints across PCMC.</p>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Complaints</h3>
+                <p id="adminTotalComplaints">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Pending</h3>
+                <p id="adminPendingComplaints">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>In Progress</h3>
+                <p id="adminInProgressComplaints">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Resolved</h3>
+                <p id="adminResolvedComplaints">0</p>
+            </div>
+
+        </div>
+<!-- ADMIN ANALYTICS -->
+
+<section class="analytics-section">
+
+    <h2>Complaint Analytics</h2>
+
+    <div class="charts-container">
+
+        <div class="chart-card">
+            <h3>Complaints by Status</h3>
+            <canvas id="statusChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Complaints by Category</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Complaints by Area</h3>
+            <canvas id="areaChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+<!-- PCMC COMPLAINT MAP -->
+
+<section class="map-section">
+
+    <h2>PCMC Complaint Location Map</h2>
+
+    <div id="complaintMap"></div>
+
+</section>
+        <section class="admin-complaints">
+
+            <h2>All Complaints</h2>
+
+            <p>View and manage citizen reports.</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                       <tr>
+    <th>ID</th>
+    <th>Citizen</th>
+    <th>Title</th>
+    <th>Category</th>
+    <th>Area</th>
+    <th>Severity</th>
+    <th>Status</th>
+    <th>Date</th>
+    <th>Update Status</th>
+</tr>
+                    </thead>
+
+                    <tbody id="adminComplaintsTable">
+                        <tr>
+                            <td colspan="8">Loading complaints...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Complaint | CivicPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Civic<span>Pulse</span></h2>
+            <a href="citizen-dashboard.html" class="login-btn">
+                Dashboard
+            </a>
+        </nav>
+    </header>
+
+    <section class="login-section">
+
+        <div class="login-card complaint-card">
+
+            <h1>Report an Issue</h1>
+            <p>Help us improve your community.</p>
+
+            <form id="complaintForm">
+
+                <label for="title">Complaint Title</label>
+                <input type="text" id="title"
+                       placeholder="Enter complaint title" required>
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option value="1">Road Damage</option>
+                    <option value="2">Garbage</option>
+                    <option value="3">Drainage</option>
+                    <option value="4">Streetlight</option>
+                    <option value="5">Water Leakage</option>
+                    <option value="6">Public Infrastructure</option>
+                </select>
+
+                <label for="description">Description</label>
+                <textarea id="description" rows="4"
+                    placeholder="Describe the problem..." required></textarea>
+
+                <label for="area">Area</label>
+                <select id="area" required>
+                    <option value="">Select area</option>
+                    <option>Pimpri</option>
+                    <option>Chinchwad</option>
+                    <option>Nigdi</option>
+                    <option>Akurdi</option>
+                    <option>Bhosari</option>
+                    <option>Wakad</option>
+                    <option>Thergaon</option>
+                    <option>Moshi</option>
+                </select>
+
+                <label for="address">Full Address</label>
+                <input type="text" id="address"
+                    placeholder="Enter location address" required>
+
+<label>Select Exact Complaint Location</label>
+
+<p class="map-instruction">
+    Click on the map to mark where the problem is located.
+</p>
+
+<div id="citizenComplaintMap"></div>
+
+<input type="hidden" id="latitude">
+<input type="hidden" id="longitude">
+
+<p id="selectedLocationText">
+    No location selected yet.
+</p>
+
+                <label for="severity">Severity</label>
+                <select id="severity" required>
+                    <option value="">Select severity</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    Submit Complaint
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
